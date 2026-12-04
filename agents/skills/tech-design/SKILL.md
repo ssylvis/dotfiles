@@ -27,12 +27,12 @@ Numbered items use a one-letter ID with no hyphen: goals G1, open questions Q1, 
 3. **Objective:** what is manual, broken or missing today, what this design sets out to achieve, and why it matters now. Define the system's names and terms in the first sentences so a reader from outside the team can follow.
    - **Goals and constraints** (subsection): a bulleted list with IDs G1, G2, …, each a bold ID and label plus one sentence, e.g. "- **G3. Non-blocking:** a failed call never fails the service's CI." These are the criteria options are judged against, not the detailed requirements a spec adds. Refer to them by ID ("G3").
 4. **Current state:** the existing system, platform behavior and precedents the design can rely on, each stated as fact with its source. Mark anything inferred rather than verified.
-5. **Options considered:** each with a short name, a one-sentence description, and bullets for the tradeoffs that matter here (change required, latency, cost, effort, drawbacks), judged against the goals by ID. Exactly one option is recommended; a phased answer (one for a prototype, another after) is fine when stated. Rejected options say why in one line.
+5. **Options considered:** each with a short name, a one-sentence description, and bullets for the tradeoffs that matter here (change required, latency, cost, effort, drawbacks), judged against the goals by ID. When the design makes several independent choices, group the options under one subsection per choice. Each choice has exactly one recommended option; a phased answer (one for a prototype, another after) is fine when stated. Rejected options say why in one line.
 6. **Approach:** the recommended option at the level needed to agree on it: components, the main flow, and interfaces or contracts only where they decide something. Leave field-level detail and task breakdown to `tech-spec`. Open with a short overview, then one subsection per part of the design, each reviewed and approved on its own. Directly under each subsection's heading, a status line:
    - `**Status:** Proposed · Decisions: D1 · Open: Q5, Q6` while it is still being discussed.
-   - `**Status:** Approved · Decisions: D1, D5` once the user accepts it.
+   - `**Status:** Approved · Decisions: D1, D5 · Deferred: Q8` once the user accepts it.
 
-   **Decisions** names the ADRs the section rests on, and **Open** the open questions that block it; write "none" for either when empty. Inline citations stay where they explain a specific sentence. Recommending an option does not record a decision: when a section is approved, record the option it carries out as an ADR if none does yet.
+   **Decisions** names the ADRs the section rests on, **Open** the open questions that block it, and **Deferred** any open question the section mentions but can be agreed without. Write "none" for Decisions or Open when empty, and leave out Deferred when there are none. An Approved section has no Open field. Inline citations stay where they explain a specific sentence. Recommending an option does not record a decision: when a section is approved, record the option it carries out as an ADR if none does yet.
 
    Keep the status out of the heading so links to the section survive the change.
 7. **Risks:** only the few that could sink the design: an assumption that might prove false, a dependency or owner that might not come through, a cost or scale limit that might not hold. Each states what would go wrong for the design as a whole and how it is mitigated or detected early. Ordinary failure modes the Approach already handles (retries, caps, non-fatal calls) belong in the Approach; implementation-level hazards belong in `tech-spec`.
@@ -56,7 +56,7 @@ Each element on its own line, separated by blank lines:
 **Consequences:** what follows, good and bad, including new risks or work.
 ```
 
-An ADR records a decision once it is made, usually by answering an open question or choosing an option; a decision still being weighed is an open question, not an ADR. ADRs are not edited in substance: to change a decision, add a new ADR and add "**Superseded by D5.**" as the first line of the old one. The rest of the document always describes the current design.
+An ADR records a decision once it is made, usually by answering an open question or choosing an option; a decision still being weighed is an open question, not an ADR. While the design is Draft, refine an ADR in place as review sharpens it, keeping its Context, Alternatives and Consequences consistent with the new Decision. Once the design is Ready, ADRs are not edited in substance: to change a decision, add a new ADR and add "**Superseded by D5.**" as the first line of the old one. The rest of the document always describes the current design.
 
 ## Workflow
 
