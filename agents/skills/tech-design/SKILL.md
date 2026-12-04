@@ -71,7 +71,7 @@ An ADR records a decision once it is made, usually by answering an open question
 
 5. Develop the options considered, judged against the goals. Recommend one.
 6. Write the Approach for the recommended option, every subsection Proposed, then Risks and Open questions.
-7. Review the Approach with the user one subsection at a time. For each, settle its open questions: record each answer as an ADR, delete the question, and rewrite the subsection to match. Mark it Approved once the user accepts it. A finding that reopens an Approved subsection sets it back to Proposed with the new question.
+7. Review the Approach with the user one subsection at a time. For each, settle its open questions: record each answer as an ADR, delete the question, and rewrite the subsection to match. When its last open question is answered, mark it Approved; a section with no open questions to begin with is Approved once the user accepts it. A finding that reopens an Approved subsection sets it back to Proposed with the new question.
 
 ### Independent review
 
@@ -92,4 +92,4 @@ Publish to the user's document tool if one is connected and the user wants it th
 The document is a snapshot of the current design, not a record of how it was reached; ADRs hold the decision trail.
 
 - When a finding changes the design, edit the affected text, and add a risk, open question or ADR as needed. Do not add dated narrative, event counts or "update:" paragraphs; keep that evidence in chat or the linked thread.
-- When an open question is answered, record a decision, delete the question, and point every reference to it at the new decision, including the status lines of the Approach subsections it blocked. Do not renumber the remaining questions or reuse the ID, so existing references stay valid.
+- When an open question is answered, record a decision, delete the question, and point every reference to it at the new decision. In the status line of every Approach subsection that named it, move the question's ID out of Open or Deferred and add the new decision to Decisions; when Open is left empty, change Proposed to Approved and drop the Open field. Do not renumber the remaining questions or reuse the ID, so existing references stay valid.
