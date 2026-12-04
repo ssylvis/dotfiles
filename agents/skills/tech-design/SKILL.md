@@ -18,7 +18,7 @@ Numbered items use a one-letter ID with no hyphen: goals G1, open questions Q1, 
    >
    > **Parent:** [<title>](<url>)
    ```
-2. **Header line:** author, created date, status. Status is one of:
+2. **Header line:** `**Author:** <name> · **Created:** <YYYY-MM-DD> · **Status:** <status>`. Status is one of:
    - **Draft:** being framed or decided in passes 1 and 2.
    - **Ready:** every Approach section is Approved, and no open question blocks building it. If one does, point it out before changing the status. Then suggest `tech-spec`, and add the spec's link once it exists.
    - **Superseded:** replaced by a later design, linked from the block quote (`> **Superseded by:** …`).
@@ -38,7 +38,7 @@ Numbered items use a one-letter ID with no hyphen: goals G1, open questions Q1, 
 7. **Risks:** only the few that could sink the design: an assumption that might prove false, a dependency or owner that might not come through, a cost or scale limit that might not hold. Each states what would go wrong for the design as a whole and how it is mitigated or detected early. Ordinary failure modes the Approach already handles (retries, caps, non-fatal calls) belong in the Approach; implementation-level hazards belong in `tech-spec`.
 8. **Open questions:** a bulleted list with IDs Q1, Q2, …, each saying what it blocks, e.g. "- **Q3:** …". Body text cross-references them by ID ("see Q3").
 9. **Decisions:** ADRs with IDs D1, D2, …, newest last (format below), with no introductory line.
-10. **Sources:** the code, PRs, threads and docs the evidence came from.
+10. **Sources:** the code, PRs, threads and docs the evidence came from. Every file, API, query or document cited in the body appears here.
 
 ### ADR format
 
@@ -64,8 +64,8 @@ An ADR records a decision once it is made, usually by answering an open question
 
 1. Establish the audience, the decision to be made and any known constraints. Ask one concise question only when a missing answer would change the framing.
 2. Gather evidence for the current state before writing: read the relevant code, configs, PRs, docs, metrics and threads. Record each fact with its source and whether it was verified (read in code, tested, measured) or inferred. Prefer testing an assumption cheaply, such as a probe request or a query, over asserting it.
-3. Write the header, Objective with its goals and constraints, and Current state, with the remaining headings as one-line placeholders.
-4. Stop and confirm the framing with the user: is this the right objective, are the goals right, is anything missing from the current state.
+3. Write the header, Objective with its goals and constraints, and Current state, with the remaining headings as one-line placeholders that say what each section will cover (e.g. "Options for the trigger, identity and reporting."), not which pass fills it.
+4. Test each inferred fact that a goal or the framing depends on, such as a permission, a volume or a cost, and record the result; if it can't be tested, say why next to it. Then stop and confirm the framing with the user: is this the right objective, are the goals right, is anything missing from the current state.
 
 ### Pass 2: Decide
 
