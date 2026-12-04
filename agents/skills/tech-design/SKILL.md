@@ -27,7 +27,17 @@ Numbered items use a one-letter ID with no hyphen: goals G1, open questions Q1, 
 3. **Objective:** what is manual, broken or missing today, what this design sets out to achieve, and why it matters now. Define the system's names and terms in the first sentences so a reader from outside the team can follow.
    - **Goals and constraints** (subsection): a bulleted list with IDs G1, G2, …, each a bold ID and label plus one sentence, e.g. "- **G3. Non-blocking:** a failed call never fails the service's CI." These are the criteria options are judged against, not the detailed requirements a spec adds. Refer to them by ID ("G3").
 4. **Current state:** the existing system, platform behavior and precedents the design can rely on, each stated as fact with its source. Mark anything inferred rather than verified.
-5. **Options considered:** each with a short name, a one-sentence description, and bullets for the tradeoffs that matter here (change required, latency, cost, effort, drawbacks), judged against the goals by ID. When the design makes several independent choices, group the options under one subsection per choice. Each choice has exactly one recommended option; a phased answer (one for a prototype, another after) is fine when stated. Rejected options say why in one line.
+5. **Options considered:** one table per choice, with the columns Option, How it works, For, Against and Verdict, and the recommended option in the first row. When the design makes several independent choices, give each its own subsection and table.
+   - **For** and **Against** hold the tradeoffs that matter here (change required, latency, cost, effort, drawbacks), each naming the goal it bears on by ID; write "none" when there are none.
+   - **Verdict** is **Recommended**, **Rejected:** with a short reason, or **Later:** with the condition that would make it the choice. Each choice has exactly one Recommended row; a phased answer (one option for a prototype, another after) is fine when stated.
+   - Keep each cell to a phrase or a short sentence, with no lists inside. Detail that doesn't fit goes in a short note under the table, or in the Approach for the recommended option.
+
+   ```
+   | Option | How it works | For | Against | Verdict |
+   |---|---|---|---|---|
+   | **Feedback table** | A table keyed by expectation, joined on read | Survives every snapshot (G3) | One new table (G9) | **Recommended** |
+   | **In the catalog** | Feedback written into the expectation's JSON | No new storage | A run that drops it loses it (G3) | Rejected: fails G3 |
+   ```
 6. **Approach:** the recommended option at the level needed to agree on it: components, the main flow, and interfaces or contracts only where they decide something. Leave field-level detail and task breakdown to `tech-spec`. Open with a short overview, then one subsection per part of the design, each reviewed and approved on its own. Directly under each subsection's heading, a status line:
    - `**Status:** Proposed · Decisions: D1 · Open: Q5, Q6` while it is still being discussed.
    - `**Status:** Approved · Decisions: D1, D5 · Deferred: Q8` once the user accepts it.
@@ -84,7 +94,7 @@ Publish to the user's document tool if one is connected and the user wants it th
 - Lead every section with its conclusion. Keep claims next to their evidence.
 - Use specific nouns and exact identifiers: file paths, endpoint names, config keys, PR numbers with their repository.
 - Estimates are measured where possible, stated as ranges, and use straight-line formulas (fixed part + rate × size), never invented precision.
-- Tables only for real comparisons (options, test results, measurements). Diagrams only when a flow or topology is hard to follow in prose.
+- Tables for options (see Options considered) and for real comparisons such as test results and measurements; not for prose. Diagrams only when a flow or topology is hard to follow in prose.
 - No generic praise, scene-setting, or AI attribution.
 
 ## Keeping the document current

@@ -60,7 +60,7 @@ Offer to re-run the review after a substantial revision.
 
 1. Claims with no source, or whose source does not support them.
 2. Goals that no option comparison or part of the approach addresses, or that the approach claims to meet but does not.
-3. Options without a clear recommendation, or a recommendation the evidence does not support.
+3. Choices without exactly one recommended option, rejected options with no reason, or a recommendation the evidence does not support.
 4. Open questions never referenced in the body, and references to open questions or decision records that do not exist.
 5. Decision records whose decision or alternatives contradict the current text.
 6. Text written as history (dates of events, "after N attempts", progress narration) instead of the current design.
